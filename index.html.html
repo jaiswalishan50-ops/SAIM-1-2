@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Investment Management — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #faf8f3;
+    --accent: #c8392b;
+    --gold: #d4a017;
+    --muted: #6b6560;
+    --rule: #e0dbd0;
+    --highlight: #fff8e7;
+    --card-bg: #ffffff;
+    --unit1: #1a3a5c;
+    --unit2: #1a4a2e;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: white;
+    padding: 60px 48px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border: 2px solid rgba(212,160,23,0.25);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 500px; height: 500px;
+    border: 1px solid rgba(200,57,43,0.15);
+    border-radius: 50%;
+  }
+  .header-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.1;
+    max-width: 700px;
+  }
+  header h1 span { color: var(--gold); }
+  .header-subtitle {
+    margin-top: 16px;
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── NAV PILLS ── */
+  .nav-bar {
+    background: white;
+    border-bottom: 1px solid var(--rule);
+    padding: 0 48px;
+    display: flex;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .nav-bar a {
+    display: inline-block;
+    padding: 16px 22px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    color: var(--muted);
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-bar a:hover { color: var(--ink); }
+  .nav-bar a.u1 { border-bottom-color: var(--unit1); color: var(--unit1); }
+  .nav-bar a.u2 { border-bottom-color: var(--unit2); color: var(--unit2); }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1000px; margin: 0 auto; padding: 56px 40px; }
+
+  /* ── UNIT BANNER ── */
+  .unit-banner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 48px;
+    padding: 28px 36px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .unit-banner.u1 { background: var(--unit1); }
+  .unit-banner.u2 { background: var(--unit2); }
+  .unit-banner::after {
+    content: attr(data-roman);
+    position: absolute;
+    right: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    opacity: 0.1;
+    color: white;
+    line-height: 1;
+  }
+  .unit-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(255,255,255,0.6);
+    text-transform: uppercase;
+  }
+  .unit-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: white;
+    font-weight: 700;
+  }
+
+  /* ── SECTION HEADING ── */
+  .section {
+    margin-bottom: 52px;
+    scroll-margin-top: 60px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .u1 .dot, .dot.u1 { background: var(--unit1); }
+  .u2 .dot, .dot.u2 { background: var(--unit2); }
+
+  /* ── PROSE ── */
+  p { margin-bottom: 14px; color: #2c2c3a; }
+
+  /* ── KEYWORD CARDS (Objectives, etc.) ── */
+  .obj-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+  }
+  .obj-card {
+    background: var(--card-bg);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--gold);
+    padding: 18px 20px;
+    border-radius: 2px;
+  }
+  .obj-card .label {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .obj-card p {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .table-wrap { overflow-x: auto; margin: 16px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  thead tr { background: var(--ink); color: white; }
+  thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+  tbody tr { border-bottom: 1px solid var(--rule); }
+  tbody tr:nth-child(even) { background: #f7f5f0; }
+  tbody tr:hover { background: var(--highlight); }
+  td { padding: 11px 16px; vertical-align: top; line-height: 1.5; }
+  td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+  /* ── INVESTOR TYPES ── */
+  .investor-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .inv-card {
+    border: 1px solid var(--rule);
+    padding: 16px 18px;
+    border-radius: 2px;
+    background: white;
+    border-left: 4px solid var(--accent);
+  }
+  .inv-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+  .inv-card p { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+  /* ── ALTERNATIVES ACCORDION ── */
+  .alt-item {
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .alt-header {
+    background: white;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background 0.15s;
+    user-select: none;
+  }
+  .alt-header:hover { background: var(--highlight); }
+  .alt-header .alt-name { font-weight: 700; font-size: 14px; }
+  .alt-header .alt-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    background: var(--ink);
+    color: white;
+    padding: 3px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+  }
+  .alt-body {
+    background: #fafaf7;
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s;
+    font-size: 13.5px;
+    color: var(--muted);
+    border-top: 1px solid transparent;
+  }
+  .alt-body.open {
+    max-height: 200px;
+    padding: 14px 20px;
+    border-top-color: var(--rule);
+  }
+  .chevron { transition: transform 0.3s; font-size: 12px; color: var(--muted); }
+  .open-acc .chevron { transform: rotate(180deg); }
+
+  /* ── INFO BLOCKS ── */
+  .info-block {
+    background: white;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--unit1);
+    padding: 18px 22px;
+    margin: 14px 0;
+    border-radius: 0 2px 2px 0;
+  }
+  .info-block.u2 { border-left-color: var(--unit2); }
+  .info-block h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+  }
+  .info-block ul { padding-left: 18px; }
+  .info-block li { font-size: 13.5px; margin-bottom: 5px; color: var(--muted); }
+
+  /* ── STEP FLOW ── */
+  .steps { counter-reset: step; margin: 16px 0; }
+  .step {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .step-num {
+    counter-increment: step;
+    content: counter(step);
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-text { font-size: 13.5px; color: #2c2c3a; padding-top: 4px; }
+  .step-text strong { color: var(--ink); }
+
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px 0; }
+  @media(max-width:600px){ .two-col{ grid-template-columns: 1fr; } }
+  .col-card {
+    background: white;
+    border: 1px solid var(--rule);
+    padding: 20px;
+    border-radius: 2px;
+  }
+  .col-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .col-card ul { padding-left: 18px; }
+  .col-card li { font-size: 13px; margin-bottom: 5px; color: var(--muted); }
+
+  /* ── ORDER TYPES ── */
+  .order-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .order-card {
+    background: white;
+    border: 1px solid var(--rule);
+    padding: 14px 16px;
+    border-radius: 2px;
+    border-top: 3px solid var(--unit2);
+  }
+  .order-card .oname { font-weight: 700; font-size: 13px; margin-bottom: 4px; }
+  .order-card p { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  /* ── SEBI PILLARS ── */
+  .sebi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 16px; }
+  @media(max-width:650px){ .sebi-grid{ grid-template-columns: 1fr; } }
+  .sebi-card {
+    text-align: center;
+    padding: 24px 16px;
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+  }
+  .sebi-icon { font-size: 2rem; margin-bottom: 10px; }
+  .sebi-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .sebi-card p { font-size: 12.5px; color: var(--muted); margin: 0; }
+
+  /* ── EXCHANGE COMPARE ── */
+  .exch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 14px; }
+  @media(max-width:580px){ .exch-grid{grid-template-columns:1fr;} }
+  .exch-card { background: white; border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; }
+  .exch-head {
+    padding: 16px 20px;
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .exch-head.bse { background: #8B1A1A; }
+  .exch-head.nse { background: #1a3a5c; }
+  .exch-head .sub { font-size: 11px; font-family: 'Source Sans 3', sans-serif; font-weight: 300; opacity: 0.7; margin-top: 2px; }
+  .exch-body { padding: 16px 20px; }
+  .exch-body p { font-size: 13px; margin-bottom: 6px; }
+  .exch-body p strong { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); display: block; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 28px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .nav-bar, header::before, header::after { display: none; }
+    .container { padding: 20px; }
+    .alt-body { max-height: none !important; padding: 14px 20px !important; border-top-color: var(--rule) !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">BBA / MBA · Finance · Study Notes</div>
+  <h1>Investment<br><span>Management</span></h1>
+  <div class="header-subtitle">Unit I: Investment Management &nbsp;·&nbsp; Unit II: Securities Market</div>
+</header>
+
+<nav class="nav-bar">
+  <a href="#objectives" class="u1">Objectives</a>
+  <a href="#decision">Decision Making</a>
+  <a href="#spec">Invest vs Speculate</a>
+  <a href="#investors">Investor Types</a>
+  <a href="#alternatives">Alternatives</a>
+  <a href="#sebi-role">SEBI</a>
+  <a href="#players">Market Players</a>
+  <a href="#primary" class="u2">Primary Market</a>
+  <a href="#ipo">IPO / ASBA</a>
+  <a href="#secondary">Secondary Market</a>
+  <a href="#orders">Order Types</a>
+  <a href="#exchanges">BSE &amp; NSE</a>
+  <a href="#debt">Debt Markets</a>
+</nav>
+
+<!-- ══════════════════ UNIT I ══════════════════ -->
+<div class="container">
+  <div class="unit-banner u1" data-roman="I">
+    <div>
+      <div class="unit-num">Unit — I</div>
+      <h2>Investment Management</h2>
+    </div>
+  </div>
+
+  <!-- Objectives -->
+  <div class="section" id="objectives">
+    <div class="section-title"><span class="dot u1"></span>Objectives of Investment</div>
+    <p>Investment is the commitment of funds to one or more assets with the expectation of generating returns over time. Investors are guided by several interrelated objectives:</p>
+    <div class="obj-grid">
+      <div class="obj-card"><div class="label">📈 Return Maximization</div><p>Earn income through dividends, interest, or capital appreciation.</p></div>
+      <div class="obj-card"><div class="label">🔒 Safety of Principal</div><p>Preserving the invested amount from risk of loss.</p></div>
+      <div class="obj-card"><div class="label">💧 Liquidity</div><p>Ability to convert investment into cash quickly without significant loss.</p></div>
+      <div class="obj-card"><div class="label">🧾 Tax Benefits</div><p>Reducing tax liability through eligible instruments (PPF, ELSS, etc.).</p></div>
+      <div class="obj-card"><div class="label">🏦 Hedge Against Inflation</div><p>Earning returns that outpace inflation to preserve purchasing power.</p></div>
+      <div class="obj-card"><div class="label">🌱 Capital Growth</div><p>Long-term appreciation of the invested amount over time.</p></div>
+    </div>
+  </div>
+
+  <!-- Decision Making -->
+  <div class="section" id="decision">
+    <div class="section-title"><span class="dot u1"></span>Investment Decision Making</div>
+    <p>Investment decisions involve evaluating risk, return, liquidity, and time horizon. The process follows a structured sequence:</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Define Goals</strong> — Income generation, capital growth, or safety of principal.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text"><strong>Analyze Alternatives</strong> — Study available instruments across risk-return profiles.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text"><strong>Evaluate Risk-Return Tradeoff</strong> — Higher returns generally come with higher risk.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Construct Portfolio</strong> — Diversify across asset classes to manage risk.</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Monitor &amp; Review</strong> — Regularly track performance and rebalance if needed.</div></div>
+    </div>
+    <p style="margin-top:10px;">Key factors: investor's <strong>age, income, risk tolerance, tax bracket</strong>, and <strong>investment horizon</strong>.</p>
+  </div>
+
+  <!-- Investment vs Speculation -->
+  <div class="section" id="spec">
+    <div class="section-title"><span class="dot u1"></span>Investment vs. Speculation</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Basis</th><th>Investment</th><th>Speculation</th></tr></thead>
+        <tbody>
+          <tr><td>Time Horizon</td><td>Long-term</td><td>Short-term</td></tr>
+          <tr><td>Risk Level</td><td>Moderate</td><td>High</td></tr>
+          <tr><td>Expected Return</td><td>Stable, regular</td><td>Uncertain, very high</td></tr>
+          <tr><td>Basis of Decision</td><td>Fundamental analysis</td><td>Rumors, tips, trends</td></tr>
+          <tr><td>Intent</td><td>Income + long-term growth</td><td>Quick capital gain</td></tr>
+          <tr><td>Funds Used</td><td>Own funds primarily</td><td>Often borrowed funds</td></tr>
+          <tr><td>Approach</td><td>Careful and planned</td><td>Aggressive and impulsive</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Types of Investors -->
+  <div class="section" id="investors">
+    <div class="section-title"><span class="dot u1"></span>Types of Investors</div>
+    <div class="investor-row">
+      <div class="inv-card"><h4>Individual Investors</h4><p>Retail investors using personal savings for personal financial goals.</p></div>
+      <div class="inv-card"><h4>Institutional Investors</h4><p>Mutual funds, insurance companies, pension funds investing large pools professionally.</p></div>
+      <div class="inv-card"><h4>Aggressive Investors</h4><p>High risk tolerance; prefer equities, derivatives, and speculative instruments.</p></div>
+      <div class="inv-card"><h4>Conservative Investors</h4><p>Low risk tolerance; prefer FDs, bonds, and government securities.</p></div>
+      <div class="inv-card"><h4>Moderate Investors</h4><p>Balanced approach with a mix of equity and debt instruments.</p></div>
+    </div>
+  </div>
+
+  <!-- Investment Alternatives -->
+  <div class="section" id="alternatives">
+    <div class="section-title"><span class="dot u1"></span>Investment Alternatives</div>
+    <p>Click each instrument to expand details:</p>
+
+    <div class="alt-item">
+      <div class="alt-header" onclick="toggleAlt(this)">
+        <span class="alt-name">1. Non-Marketable Financial Assets</span>
+        <span style="display:flex;gap:10px;align-items:center"><span class="alt-tag">LOW RISK</span><span class="chevron">▼</span></span>
+      </div>
+      <div class="alt-body">Cannot be traded in secondary markets. Examples: Bank FDs, Post Office Savings, NSC, PPF, EPF. They are safe, low-risk instruments that provide assured returns. Ideal for conservative investors and tax-saving purposes.</div>
+    </div>
+
+    <div class="alt-item">
+      <div class="alt-header" onclick="toggleAlt(this)">
+        <span class="alt-name">2. Money Market Instruments</span>
+        <span style="display:flex;gap:10px;align-items:center"><span class="alt-tag">SHORT TERM</span><span class="chevron">▼</span></span>
+      </div>
+      <div class="alt-body">Short-term debt instruments with maturities up to one year. Examples: Treasury Bills (T-Bills), Commercial Paper (CP), Certificates of Deposit (CD), Repurchase Agreements (Repos). Offer high liquidity and low risk.</div>
+    </div>
+
+    <div class="alt-item">
+      <div class="alt-header" onclick="toggleAlt(this)">
+        <span class="alt-name">3. Bonds and Fixed Income Securities</span>
+        <span style="display:flex;gap:10px;align-items:center"><span class="alt-tag">FIXED RETURN</span><span class="chevron">▼</span></span>
+      </div>
+      <div class="alt-body">Debt instruments issued by governments or corporations promising fixed periodic interest (coupon) and return of principal at maturity. Types: government bonds, corporate debentures, zero-coupon bonds. Risk is lower than equity; income is predictable.</div>
+    </div>
+
+    <div class="alt-item">
+      <div class="alt-header" onclick="toggleAlt(this)">
+        <span class="alt-name">4. Equity Shares</span>
+        <span style="display:flex;gap:10px;align-items:center"><span class="alt-tag">HIGH RISK</span><span class="chevron">▼</span></span>
+      </div>
+      <div class="alt-body">Represent ownership in a company. Investors earn through dividends and capital appreciation. Higher risk but potentially higher returns. Traded on stock exchanges like BSE and NSE.</div>
+    </div>
+
+    <div class="alt-item">
+      <div class="alt-header" onclick="toggleAlt(this)">
+        <span class="alt-name">5. Mutual Funds</span>
+        <span style="display:flex;gap:10px;align-items:center"><span class="alt-tag">DIVERSIFIED</span><span class="chevron">▼</span></span>
+      </div>
+      <div class="alt-body">Pooled investment vehicles managed by professional fund managers. Types: equity funds, debt funds, hybrid funds, index funds, liquid funds. Offer diversification, professional management, and liquidity. Regulated by SEBI.</div>
+    </div>
+
+    <div class="alt-item">
+      <div class="alt-header" onclick="toggleAlt(this)">
+        <span class="alt-name">6. Financial Derivatives</span>
+        <span style="display:flex;gap:10px;align-items:center"><span class="alt-tag">HEDGING</span><span class="chevron">▼</span></span>
+      </div>
+      <div class="alt-body">Value derived from an underlying asset (stocks, indices, commodities, currencies). Types: Forwards, Futures, Options, Swaps. Used for hedging, speculation, and arbitrage.</div>
+    </div>
+
+    <div class="alt-item">
+      <div class="alt-header" onclick="toggleAlt(this)">
+        <span class="alt-name">7. Life Insurance</span>
+        <span style="display:flex;gap:10px;align-items:center"><span class="alt-tag">DUAL PURPOSE</span><span class="chevron">▼</span></span>
+      </div>
+      <div class="alt-body">Serves dual purpose — risk protection + investment. Products like ULIPs, endowment plans, and money-back policies have an investment component. Regulated by IRDAI.</div>
+    </div>
+
+    <div class="alt-item">
+      <div class="alt-header" onclick="toggleAlt(this)">
+        <span class="alt-name">8. Real Estate</span>
+        <span style="display:flex;gap:10px;align-items:center"><span class="alt-tag">ILLIQUID</span><span class="chevron">▼</span></span>
+      </div>
+      <div class="alt-body">Investment in land, residential, or commercial property. Offers capital appreciation and rental income. Illiquid but a good hedge against inflation.</div>
+    </div>
+
+    <div class="alt-item">
+      <div class="alt-header" onclick="toggleAlt(this)">
+        <span class="alt-name">9. Precious Objects</span>
+        <span style="display:flex;gap:10px;align-items:center"><span class="alt-tag">STORE OF VALUE</span><span class="chevron">▼</span></span>
+      </div>
+      <div class="alt-body">Gold, silver, diamonds, art, antiques. Gold is the most popular in India as a hedge against inflation and currency risk. Sovereign Gold Bonds (SGBs) are a modern alternative.</div>
+    </div>
+
+    <div class="alt-item">
+      <div class="alt-header" onclick="toggleAlt(this)">
+        <span class="alt-name">10. ELSS (Equity Linked Saving Schemes)</span>
+        <span style="display:flex;gap:10px;align-items:center"><span class="alt-tag">TAX SAVING</span><span class="chevron">▼</span></span>
+      </div>
+      <div class="alt-body">Mutual fund schemes investing primarily in equities offering tax deductions under Section 80C. Mandatory 3-year lock-in period. Highest return potential among 80C instruments.</div>
+    </div>
+
+    <div class="alt-item">
+      <div class="alt-header" onclick="toggleAlt(this)">
+        <span class="alt-name">11. Commodity Market</span>
+        <span style="display:flex;gap:10px;align-items:center"><span class="alt-tag">COMMODITIES</span><span class="chevron">▼</span></span>
+      </div>
+      <div class="alt-body">Platform for trading raw materials — agricultural (wheat, cotton), metals (gold, copper), and energy (crude oil). In India, MCX and NCDEX are major commodity exchanges. Suitable for hedging and diversification.</div>
+    </div>
+  </div>
+
+  <!-- Role of Security Markets -->
+  <div class="section" id="secmarkets">
+    <div class="section-title"><span class="dot u1"></span>Role of Security Markets in the Economy</div>
+    <div class="info-block">
+      <h4>Key Roles</h4>
+      <ul>
+        <li><strong>Mobilization of Savings</strong> — Channels household savings into productive investments</li>
+        <li><strong>Capital Formation</strong> — Helps businesses and government raise funds for growth</li>
+        <li><strong>Price Discovery</strong> — Fair pricing through demand-supply mechanism</li>
+        <li><strong>Liquidity</strong> — Investors can exit their investments at any time</li>
+        <li><strong>Risk Diversification</strong> — Spreads risk across sectors and geographies</li>
+        <li><strong>Corporate Governance</strong> — Listed companies face greater transparency &amp; accountability</li>
+        <li><strong>Economic Barometer</strong> — Stock indices like SENSEX and NIFTY reflect economic health</li>
+      </ul>
+    </div>
+
+    <p style="margin-top:14px;"><strong>Organization of Indian Security Markets:</strong></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Institution</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>BSE / NSE</td><td>Stock exchanges where securities are listed and traded</td></tr>
+          <tr><td>SEBI</td><td>Regulatory body overseeing market integrity and investor protection</td></tr>
+          <tr><td>NSDL &amp; CDSL</td><td>Depositories holding securities in dematerialized (demat) form</td></tr>
+          <tr><td>NSCCL / ICCL</td><td>Clearing corporations ensuring settlement of trades</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEBI Role -->
+  <div class="section" id="sebi-role">
+    <div class="section-title"><span class="dot u1"></span>Role of SEBI in Secondary Markets</div>
+    <p>SEBI (Securities and Exchange Board of India) was established in <strong>1988</strong> and granted statutory powers under the <strong>SEBI Act, 1992</strong>. It is the apex regulator of Indian capital markets.</p>
+    <div class="sebi-grid">
+      <div class="sebi-card">
+        <div class="sebi-icon">⚖️</div>
+        <h4>Regulatory Functions</h4>
+        <p>Registers and regulates brokers, merchant bankers, and portfolio managers. Regulates stock exchanges and their operations.</p>
+      </div>
+      <div class="sebi-card">
+        <div class="sebi-icon">🛡️</div>
+        <h4>Protective Functions</h4>
+        <p>Prohibits insider trading and fraudulent practices. Investor education and grievance redressal.</p>
+      </div>
+      <div class="sebi-card">
+        <div class="sebi-icon">🚀</div>
+        <h4>Developmental Functions</h4>
+        <p>Promotes electronic trading, dematerialization, new instruments, and market efficiency.</p>
+      </div>
+    </div>
+    <div class="info-block" style="margin-top:16px;">
+      <h4>Market Surveillance</h4>
+      <ul>
+        <li>Monitors price movements and trading volumes for abnormal activity</li>
+        <li>Issues Show Cause Notices and takes action against market manipulators</li>
+        <li>Operates SCORES (SEBI Complaints Redress System) for investor grievances</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Market Players -->
+  <div class="section" id="players">
+    <div class="section-title"><span class="dot u1"></span>Role and Functions of Various Players in the Secondary Market</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Player / Agency</th><th>Role &amp; Function</th></tr></thead>
+        <tbody>
+          <tr><td>Stock Brokers</td><td>Execute buy/sell orders on behalf of clients; registered with SEBI</td></tr>
+          <tr><td>Sub-Brokers</td><td>Act as agents of brokers to reach more investors in smaller towns</td></tr>
+          <tr><td>Depositories (NSDL, CDSL)</td><td>Hold securities in demat form; facilitate electronic transfer of ownership</td></tr>
+          <tr><td>Depository Participants (DPs)</td><td>Intermediaries between investors and depositories (banks, brokers)</td></tr>
+          <tr><td>Market Makers</td><td>Provide liquidity by continuously quoting buy and sell prices</td></tr>
+          <tr><td>Clearing Corporations</td><td>Ensure settlement of trades; manage counterparty risk</td></tr>
+          <tr><td>Custodians</td><td>Hold and safeguard securities on behalf of institutional investors</td></tr>
+          <tr><td>Portfolio Managers</td><td>Manage investment portfolios for HNI/institutional clients</td></tr>
+          <tr><td>Investment Bankers</td><td>Assist companies in primary market issuances (IPOs, FPOs)</td></tr>
+          <tr><td>Registrars &amp; Transfer Agents</td><td>Maintain shareholder records and process transfer of securities</td></tr>
+          <tr><td>Credit Rating Agencies</td><td>CRISIL, ICRA, CARE — rate instruments for credit risk</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ UNIT II ══════════════════ -->
+<div class="container" style="padding-top:0;">
+  <div class="unit-banner u2" data-roman="II">
+    <div>
+      <div class="unit-num">Unit — II</div>
+      <h2>Securities Market</h2>
+    </div>
+  </div>
+
+  <!-- Primary Market -->
+  <div class="section" id="primary">
+    <div class="section-title"><span class="dot u2"></span>Primary Market</div>
+    <p>The <strong>primary market</strong> is where companies raise fresh capital by issuing new securities to investors for the first time. The issuing company directly receives the funds.</p>
+    <div class="two-col">
+      <div class="col-card">
+        <h4>Public Issue</h4>
+        <ul>
+          <li><strong>IPO</strong> — First-time issue by a company going public</li>
+          <li><strong>FPO</strong> — Follow-on Public Offer by an already-listed company</li>
+          <li>Open to all members of the general public</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h4>Rights Issue</h4>
+        <ul>
+          <li>Offered to existing shareholders in proportion to holdings</li>
+          <li>Usually at a discount to the market price</li>
+          <li>Protects shareholders from ownership dilution</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h4>Private Placement</h4>
+        <ul>
+          <li>Securities issued to select investors (institutions, HNIs)</li>
+          <li>Faster and cheaper than public issue</li>
+          <li>Sub-types: Preferential Allotment, QIP</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h4>Book Building</h4>
+        <ul>
+          <li>Price discovery via investor bidding within a price band</li>
+          <li>Floor price (minimum) and cap price (maximum) set by issuer</li>
+          <li>Cut-off price determined by demand — most IPOs use this</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- IPO & ASBA -->
+  <div class="section" id="ipo">
+    <div class="section-title"><span class="dot u2"></span>IPO Process &amp; ASBA</div>
+    <p>An <strong>IPO (Initial Public Offering)</strong> is the first sale of a company's shares to the public, transforming it from a private to a public listed company.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-text"><strong>Appoint Merchant Bankers / BRLMs</strong> — Book Running Lead Managers manage the entire IPO process.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-text"><strong>File DRHP with SEBI</strong> — Draft Red Herring Prospectus discloses all material information about the company.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-text"><strong>SEBI Review &amp; Approval</strong> — SEBI reviews disclosures and issues observations.</div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-text"><strong>Roadshows</strong> — Management presentations to institutional investors and media.</div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-text"><strong>Subscription Window Opens</strong> — Investors bid via ASBA for 3–5 working days.</div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-text"><strong>Allotment &amp; Listing</strong> — Shares allotted; company listed on BSE/NSE.</div></div>
+    </div>
+
+    <p style="margin-top:18px;"><strong>Investor Categories in IPO:</strong></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Category</th><th>Full Form</th><th>Reservation</th></tr></thead>
+        <tbody>
+          <tr><td>QIB</td><td>Qualified Institutional Buyers (FPIs, Mutual Funds)</td><td>50%</td></tr>
+          <tr><td>NII / HNI</td><td>Non-Institutional Investors (HNIs)</td><td>15%</td></tr>
+          <tr><td>RII</td><td>Retail Individual Investors (up to ₹2 lakh)</td><td>35%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="info-block u2" style="margin-top:18px;">
+      <h4>ASBA — Application Supported by Blocked Amount</h4>
+      <ul>
+        <li>Introduced by SEBI to streamline IPO applications</li>
+        <li>Application money is <strong>blocked</strong> in the investor's bank account — not debited immediately</li>
+        <li>Amount is only debited upon successful allotment</li>
+        <li>Investor continues to earn interest on the blocked amount during subscription period</li>
+        <li>Now <strong>mandatory</strong> for all investor categories</li>
+      </ul>
+    </div>
+
+    <p style="margin-top:18px;"><strong>Pre and Post Reforms Scenario:</strong></p>
+    <div class="two-col">
+      <div class="col-card">
+        <h4>Pre-Reforms (Before 1991–92)</h4>
+        <ul>
+          <li>Controller of Capital Issues (CCI) controlled issue pricing</li>
+          <li>Manual, paper-based trading systems</li>
+          <li>Slow settlements; account period system</li>
+          <li>Lack of transparency; price manipulation common</li>
+          <li>BSE dominated; many inefficient regional exchanges</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h4>Post-Reforms</h4>
+        <ul>
+          <li>SEBI established as independent regulator (1992)</li>
+          <li>NSE launched screen-based electronic trading (1994)</li>
+          <li>Dematerialization — NSDL (1996), CDSL (1999)</li>
+          <li>Rolling settlement — now T+1</li>
+          <li>Derivatives introduced in 2000</li>
+          <li>Stringent disclosure norms &amp; investor protection</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="info-block u2" style="margin-top:16px;">
+      <h4>Listing of Securities</h4>
+      <ul>
+        <li>After an IPO, shares are listed on BSE and/or NSE</li>
+        <li>Listing provides <strong>liquidity</strong> to investors and <strong>visibility</strong> to the company</li>
+        <li>Requirements: minimum paid-up capital, profitability track record, compliance with SEBI norms</li>
+        <li>Post-listing, companies must follow <strong>LODR</strong> (Listing Obligations and Disclosure Requirements) Regulations</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Secondary Market -->
+  <div class="section" id="secondary">
+    <div class="section-title"><span class="dot u2"></span>Secondary Market — Trading and Settlements</div>
+    <p>The <strong>secondary market</strong> is where existing securities are bought and sold among investors. The issuing company is not directly involved in these transactions.</p>
+    <div class="two-col">
+      <div class="col-card">
+        <h4>Trading</h4>
+        <ul>
+          <li>Conducted electronically through exchange platforms</li>
+          <li>Orders matched by automated order-matching system</li>
+          <li>BSE uses <strong>BOLT</strong>; NSE uses <strong>NEAT</strong></li>
+          <li>Market hours: 9:15 AM – 3:30 PM (IST), Mon–Fri</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h4>Settlement</h4>
+        <ul>
+          <li>India follows <strong>T+1 rolling settlement</strong> (Trade day + 1)</li>
+          <li>Securities transferred via NSDL / CDSL</li>
+          <li>Funds transferred via clearing banks</li>
+          <li>Clearing corporations (NSCCL, ICCL) act as central counterparties</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Types -->
+  <div class="section" id="orders">
+    <div class="section-title"><span class="dot u2"></span>Types of Orders</div>
+    <div class="order-grid">
+      <div class="order-card"><div class="oname">Market Order</div><p>Buy/sell immediately at the best available current market price.</p></div>
+      <div class="order-card"><div class="oname">Limit Order</div><p>Buy/sell only at a specified price or better. Not executed if price not reached.</p></div>
+      <div class="order-card"><div class="oname">Stop Loss Order</div><p>Triggered when price hits a specified level. Used to limit downside losses.</p></div>
+      <div class="order-card"><div class="oname">Day Order</div><p>Valid only for the current trading day; automatically cancelled if unexecuted.</p></div>
+      <div class="order-card"><div class="oname">Good Till Cancelled (GTC)</div><p>Remains active until executed by the market or cancelled manually by the investor.</p></div>
+      <div class="order-card"><div class="oname">Immediate or Cancel (IOC)</div><p>Execute immediately; any unexecuted portion is cancelled right away.</p></div>
+      <div class="order-card"><div class="oname">After Market Order (AMO)</div><p>Placed outside market hours; executed at the start of the next trading session.</p></div>
+    </div>
+  </div>
+
+  <!-- BSE & NSE -->
+  <div class="section" id="exchanges">
+    <div class="section-title"><span class="dot u2"></span>Participants in BSE and NSE</div>
+    <div class="exch-grid">
+      <div class="exch-card">
+        <div class="exch-head bse">BSE<div class="sub">Bombay Stock Exchange</div></div>
+        <div class="exch-body">
+          <p><strong>Established</strong>1875 — Asia's oldest stock exchange</p>
+          <p><strong>Index</strong>SENSEX (S&amp;P BSE Sensex) — 30 large-cap stocks</p>
+          <p><strong>Trading System</strong>BOLT (BSE Online Trading Terminal)</p>
+          <p><strong>Location</strong>Dalal Street, Mumbai</p>
+        </div>
+      </div>
+      <div class="exch-card">
+        <div class="exch-head nse">NSE<div class="sub">National Stock Exchange</div></div>
+        <div class="exch-body">
+          <p><strong>Established</strong>1992; commenced trading 1994</p>
+          <p><strong>Index</strong>NIFTY 50 — 50 large-cap stocks</p>
+          <p><strong>Trading System</strong>NEAT (National Exchange for Automated Trading)</p>
+          <p><strong>Status</strong>Largest exchange by trading volume in India</p>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:18px;"><strong>Common participants in both exchanges:</strong></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Participant</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Trading Members (Brokers)</td><td>Execute trades on the exchange on behalf of clients</td></tr>
+          <tr><td>Clearing Members</td><td>Ensure funds and securities are settled post-trade</td></tr>
+          <tr><td>Custodians</td><td>Hold and manage securities for institutional investors</td></tr>
+          <tr><td>FIIs / FPIs</td><td>Foreign Institutional/Portfolio Investors; major volume contributors</td></tr>
+          <tr><td>Domestic Institutional Investors (DIIs)</td><td>Indian mutual funds, insurance companies, banks</td></tr>
+          <tr><td>Retail Investors</td><td>Individual investors trading through registered brokers</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Debt Markets -->
+  <div class="section" id="debt">
+    <div class="section-title"><span class="dot u2"></span>Corporate Debt Market &amp; Retail Debt Market</div>
+    <div class="two-col">
+      <div class="col-card">
+        <h4>Corporate Debt Market</h4>
+        <ul>
+          <li>Companies issue bonds/debentures to raise long-term funds</li>
+          <li>These are listed and traded on exchanges</li>
+          <li>Key instruments: NCDs (Non-Convertible Debentures), secured/unsecured bonds</li>
+          <li>Rated by CRISIL, ICRA, CARE for credit risk assessment</li>
+          <li>Regulated by SEBI</li>
+        </ul>
+      </div>
+      <div class="col-card">
+        <h4>Retail Debt Market</h4>
+        <ul>
+          <li>Segment designed for individual (retail) investors</li>
+          <li>Allows participation in government securities in smaller lot sizes</li>
+          <li>NSE platform enables G-Sec trading for retail investors</li>
+          <li>RBI's <strong>Retail Direct Scheme (2021)</strong> simplified direct access to G-Secs</li>
+          <li>Promotes broader financial inclusion in debt markets</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Investment Management · Unit I &amp; II · Study Notes · Generated for Academic Reference
+</footer>
+
+<script>
+  function toggleAlt(header) {
+    const body = header.nextElementSibling;
+    const isOpen = body.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.alt-body.open').forEach(b => {
+      b.classList.remove('open');
+      b.previousElementSibling.classList.remove('open-acc');
+    });
+    // Open clicked if it was closed
+    if (!isOpen) {
+      body.classList.add('open');
+      header.classList.add('open-acc');
+    }
+  }
+
+  // Sticky nav active highlight on scroll
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.nav-bar a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.fontWeight = a.getAttribute('href') === '#' + current ? '700' : '';
+    });
+  });
+</script>
+</body>
+</html>
